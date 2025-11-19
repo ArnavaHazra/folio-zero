@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   THEME SYSTEM - CSS Variables (RGB format for Tailwind opacity)
+   ============================================ */
+
+:root {
+  /* Theme 1: Earth (Default) - RGB values without rgb() wrapper */
+  --color-primary: 96 108 56;
+  --color-primary-foreground: 254 250 224;
+  --color-secondary: 40 54 24;
+  --color-secondary-foreground: 254 250 224;
+  --color-background: 254 250 224;
+  --color-foreground: 40 54 24;
+  --color-accent: 221 161 94;
+  --color-accent-foreground: 40 54 24;
+  --color-muted: 245 240 214;
+  --color-muted-foreground: 96 108 56;
+  --color-card: 255 255 255;
+  --color-card-foreground: 40 54 24;
+  --color-border: 221 161 94;
+  --color-input: 221 161 94;
+  --color-ring: 96 108 56;
+
+  /* Spacing and sizing */
+  --radius: 0.75rem;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Theme 1: Earth - Dark Mode */
+[data-theme="earth"].dark,
+.dark[data-theme="earth"],
+.dark {
+  --color-primary: 221 161 94;
+  --color-primary-foreground: 40 54 24;
+  --color-secondary: 96 108 56;
+  --color-secondary-foreground: 254 250 224;
+  --color-background: 26 26 26;
+  --color-foreground: 254 250 224;
+  --color-accent: 188 108 37;
+  --color-accent-foreground: 254 250 224;
+  --color-muted: 42 42 42;
+  --color-muted-foreground: 221 161 94;
+  --color-card: 36 36 36;
+  --color-card-foreground: 254 250 224;
+  --color-border: 96 108 56;
+  --color-input: 96 108 56;
+  --color-ring: 221 161 94;
+}
+
+/* Theme 2: Ocean */
+[data-theme="ocean"] {
+  --color-primary: 0 100 102;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 6 90 96;
+  --color-secondary-foreground: 255 255 255;
+  --color-background: 240 249 250;
+  --color-foreground: 20 69 82;
+  --color-accent: 11 82 91;
+  --color-accent-foreground: 255 255 255;
+  --color-muted: 224 242 243;
+  --color-muted-foreground: 27 58 75;
+  --color-card: 255 255 255;
+  --color-card-foreground: 20 69 82;
+  --color-border: 11 82 91;
+  --color-input: 11 82 91;
+  --color-ring: 0 100 102;
+}
+
+/* Theme 2: Ocean - Dark Mode */
+[data-theme="ocean"].dark,
+.dark[data-theme="ocean"] {
+  --color-primary: 11 82 91;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 6 90 96;
+  --color-secondary-foreground: 255 255 255;
+  --color-background: 10 10 10;
+  --color-foreground: 224 242 243;
+  --color-accent: 0 100 102;
+  --color-accent-foreground: 255 255 255;
+  --color-muted: 27 58 75;
+  --color-muted-foreground: 11 82 91;
+  --color-card: 20 69 82;
+  --color-card-foreground: 224 242 243;
+  --color-border: 11 82 91;
+  --color-input: 11 82 91;
+  --color-ring: 11 82 91;
+}
+
+/* Theme 3: Navy Gold */
+[data-theme="navy"] {
+  --color-primary: 0 53 102;
+  --color-primary-foreground: 255 195 0;
+  --color-secondary: 0 29 61;
+  --color-secondary-foreground: 255 214 10;
+  --color-background: 248 249 250;
+  --color-foreground: 0 8 20;
+  --color-accent: 255 195 0;
+  --color-accent-foreground: 0 8 20;
+  --color-muted: 233 236 239;
+  --color-muted-foreground: 0 53 102;
+  --color-card: 255 255 255;
+  --color-card-foreground: 0 8 20;
+  --color-border: 0 53 102;
+  --color-input: 0 53 102;
+  --color-ring: 0 53 102;
+}
+
+/* Theme 3: Navy Gold - Dark Mode */
+[data-theme="navy"].dark,
+.dark[data-theme="navy"] {
+  --color-primary: 255 195 0;
+  --color-primary-foreground: 0 8 20;
+  --color-secondary: 255 214 10;
+  --color-secondary-foreground: 0 8 20;
+  --color-background: 0 8 20;
+  --color-foreground: 255 214 10;
+  --color-accent: 0 53 102;
+  --color-accent-foreground: 255 195 0;
+  --color-muted: 0 29 61;
+  --color-muted-foreground: 255 195 0;
+  --color-card: 0 29 61;
+  --color-card-foreground: 255 214 10;
+  --color-border: 255 195 0;
+  --color-input: 255 195 0;
+  --color-ring: 255 195 0;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    @apply border-border/40;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+/* ============================================
+   COMPONENT STYLES
+   ============================================ */
+
+@layer components {
+
+  /* Glass effect */
+  .glass {
+    @apply backdrop-blur-md bg-card/80 border border-border/50;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    @apply fixed top-0 left-0 h-1 bg-gradient-to-r from-primary to-accent z-50;
+    transform-origin: left;
+  }
+
+  /* Floating dock */
+  .floating-dock {
+    @apply fixed bottom-6 left-1/2 -translate-x-1/2 z-40;
+    @apply glass rounded-2xl px-4 py-2;
+    @apply flex items-center gap-2;
+  }
+
+  /* Terminal cursor blink */
+  .cursor-blink::after {
+    content: '|';
+    @apply animate-pulse text-primary;
+  }
+}
+
+/* ============================================
+   ANIMATION UTILITIES
+   ============================================ */
+
+@layer utilities {
+
+  /* Stagger children animations */
+  .stagger-children>* {
+    @apply animate-fade-up;
+    animation-fill-mode: both;
+  }
+
+  .stagger-children>*:nth-child(1) {
+    animation-delay: 0ms;
+  }
+
+  .stagger-children>*:nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  .stagger-children>*:nth-child(3) {
+    animation-delay: 200ms;
+  }
+
+  .stagger-children>*:nth-child(4) {
+    animation-delay: 300ms;
+  }
+
+  .stagger-children>*:nth-child(5) {
+    animation-delay: 400ms;
+  }
+
+  .stagger-children>*:nth-child(6) {
+    animation-delay: 500ms;
+  }
+
+  /* Hide scrollbar but allow scroll */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Line clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+.prose-custom {
+  @apply max-w-none;
+}
+
+/* Code block with copy button */
+.code-block {
+  @apply relative;
+}
